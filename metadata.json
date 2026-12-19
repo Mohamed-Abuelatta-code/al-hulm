@@ -1,0 +1,6 @@
+{
+  "name": "مشروع الحلم — سفراء الحلم في الجامعات التركية",
+  "description": "صفحة هبوط تعريفية تفاعلية للخطة الاستراتيجية والتسويقية لمشروع «الحُلْم» ومسار «سفراء الحلم — Hayal Elçileri» داخل الجامعات التركية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
