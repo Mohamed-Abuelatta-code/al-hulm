@@ -1,21 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type ProjectTrack = 'schools' | 'universities';
-
-interface NavbarProps {
-  track: ProjectTrack;
-}
-
-const SCHOOLS_LINKS = [
-  { href: '#schools-model', label: 'النموذج' },
-  { href: '#schools-companions', label: 'رفاق الحلم' },
-  { href: '#schools-media', label: 'الحملة' },
-  { href: '#schools-roadmap', label: 'الخطة 90 يوماً' },
-  { href: '#schools-letter', label: 'الرسائل' },
-];
-
-const UNIVERSITIES_LINKS = [
+const NAV_LINKS = [
   { href: '#identity', label: 'الرؤية' },
   { href: '#universities', label: 'الجامعات' },
   { href: '#campaigns', label: 'الحملات' },
@@ -23,11 +9,8 @@ const UNIVERSITIES_LINKS = [
   { href: '#summit', label: 'الملتقى' },
 ];
 
-export function Navbar({ track }: NavbarProps) {
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navLinks = track === 'schools' ? SCHOOLS_LINKS : UNIVERSITIES_LINKS;
-  const ctaHref = track === 'schools' ? '#schools-join' : '#join';
-  const ctaLabel = track === 'schools' ? 'أشرك مدرستك' : 'انضم كسفير';
 
   return (
     <header className="sticky top-0 z-40 bg-[#F8F9F7]/95 backdrop-blur-sm border-b border-[#DCE2DF]">
@@ -45,7 +28,7 @@ export function Navbar({ track }: NavbarProps) {
           aria-label="التنقل الرئيسي"
           className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3E505B]"
         >
-          {navLinks.map((link) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -59,10 +42,10 @@ export function Navbar({ track }: NavbarProps) {
         {/* Zone 3: 1 primary action */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={ctaHref}
+            href="#join"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-[#165B43] hover:bg-[#104633] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            {ctaLabel}
+            انضم كسفير
           </a>
 
           <button
@@ -80,7 +63,7 @@ export function Navbar({ track }: NavbarProps) {
       {mobileOpen && (
         <div className="md:hidden border-t border-[#DCE2DF] bg-white px-6 py-4">
           <nav className="flex flex-col divide-y divide-[#EFF2F0]">
-            {navLinks.map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -91,11 +74,11 @@ export function Navbar({ track }: NavbarProps) {
               </a>
             ))}
             <a
-              href={ctaHref}
+              href="#join"
               onClick={() => setMobileOpen(false)}
               className="mt-3 inline-flex items-center justify-center py-3 px-4 text-sm font-semibold text-white bg-[#165B43] hover:bg-[#104633] transition-colors"
             >
-              {ctaLabel}
+              انضم كسفير
             </a>
           </nav>
         </div>
