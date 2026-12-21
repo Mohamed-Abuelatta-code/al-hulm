@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/al-hulm/',
+    base: '/al-hulm-universities/',
     plugins: [
       react(),
       tailwindcss(),
