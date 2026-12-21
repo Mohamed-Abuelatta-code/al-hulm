@@ -2,13 +2,50 @@ import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { HERO_IMAGE_URL, PILOT_METRICS } from '../data/planData';
 import { ResilientImage } from './ResilientImage';
+import type { ProjectTrack } from './Navbar';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onSwitchTrack?: (track: ProjectTrack) => void;
+}
+
+export function HeroSection({ onSwitchTrack }: HeroSectionProps) {
   const [messageLang, setMessageLang] = useState<'ar' | 'tr'>('ar');
 
   return (
     <section id="top" className="border-b border-[#DCE2DF] bg-[#F8F9F7]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        {onSwitchTrack && (
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#DCE2DF]">
+            <span className="text-xs text-[#61727D]">
+              اختر مسار مبادرة «الحُلْم»:
+            </span>
+            <div
+              role="tablist"
+              aria-label="مسارات مشروع الحلم"
+              className="inline-flex items-center gap-1 p-1 bg-[#EFF2F0]"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={false}
+                onClick={() => onSwitchTrack('schools')}
+                className="px-4 py-1.5 text-xs font-semibold text-[#61727D] hover:text-[#11222C] transition-colors whitespace-nowrap shrink-0"
+              >
+                مسار المدارس (8–12 سنة)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={true}
+                onClick={() => onSwitchTrack('universities')}
+                className="px-4 py-1.5 text-xs font-semibold bg-white text-[#11222C] transition-colors whitespace-nowrap shrink-0"
+              >
+                مسار الجامعات
+              </button>
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           {/* Primary Editorial Content Column */}
           <div className="lg:col-span-7 flex flex-col justify-between">
